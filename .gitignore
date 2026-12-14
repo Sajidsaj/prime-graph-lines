@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+*.o
+# compiled programs and scratch output
+/hull
+/vertices.txt
+/exhaustive
+/wide_scan
+/random_model
+/random_model_sieved
+/siv
+src/**/exhaustive
+src/**/wide_scan
+src/**/random_model
+src/**/random_model_sieved
+src/**/hull
+src/**/far2
+src/**/far3
+build/
