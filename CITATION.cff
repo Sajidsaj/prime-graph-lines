@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Lines of integer slope in the prime number graph: computed values of OEIS sequence 'Maximum number of points (k, prime(k)) lying on a straight line of slope n'"
+type: software
+authors:
+  - family-names: Hussain
+    given-names: Sajid Khan
+license: MIT
+date-released: "2026-12-14"
+abstract: >-
+  Exact values a(1..24), lower bounds a(25), a(26), the search/proof/cross-check code and the evidence behind them.
+  Computer-assisted work by the author; not peer reviewed.
+keywords:
+  - prime number graph
+  - lines
+  - OEIS

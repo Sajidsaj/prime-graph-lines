@@ -1,0 +1,7 @@
+# Core tool (primelines.py selftest/compute/table/verify/minprime/hull):
+numpy
+sympy
+# Only for `primelines.py predict` and src/structure/structure_checks.py:
+mpmath
+# Only for src/proofs/cpsat_pattern.py (optional):
+# ortools

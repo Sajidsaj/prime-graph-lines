@@ -1,0 +1,75 @@
+Check of the lower convex hull of the prime number graph (src/crosschecks/convex_hull.c, primes <= 2e9, 98222287 primes, 506 hull vertices).
+Vertices ('convex primes' in the sense of Pomerance 1979 / McNew 2018) with p <= x, versus the table in Section 5 of N. McNew, 'The convex hull of the prime number graph':
+  x = 10^1:  computed    3   McNew    3   match
+  x = 10^2:  computed    6   McNew    6   match
+  x = 10^3:  computed   12   McNew   12   match
+  x = 10^4:  computed   22   McNew   22   match
+  x = 10^5:  computed   36   McNew   36   match
+  x = 10^6:  computed   65   McNew   65   match
+  x = 10^7:  computed  121   McNew  121   match
+  x = 10^8:  computed  223   McNew  223   match
+  x = 10^9:  computed  413   McNew  413   match
+
+c_hull(n) = max_k (n*k - p_k) over the hull vertices, vertex touched (k, p_k), and e^n:
+  n= 1  c_hull=       -1  at k=        2 p=          3  e^n=            3  p/e^n=1.104
+  n= 2  c_hull=        1  at k=        4 p=          7  e^n=            7  p/e^n=0.947
+  n= 3  c_hull=        5  at k=        8 p=         19  e^n=           20  p/e^n=0.946
+  n= 4  c_hull=       13  at k=       15 p=         47  e^n=           55  p/e^n=0.861
+  n= 5  c_hull=       37  at k=       30 p=        113  e^n=          148  p/e^n=0.761
+  n= 6  c_hull=       83  at k=       61 p=        283  e^n=          403  p/e^n=0.701
+  n= 7  c_hull=      194  at k=      189 p=       1129  e^n=         1097  p/e^n=1.030
+  n= 8  c_hull=      469  at k=      409 p=       2803  e^n=         2981  p/e^n=0.940
+  n= 9  c_hull=     1111  at k=      906 p=       7043  e^n=         8103  p/e^n=0.869
+  n=10  c_hull=     2743  at k=     2688 p=      24137  e^n=        22026  p/e^n=1.096
+  n=11  c_hull=     6698  at k=     6045 p=      59797  e^n=        59874  p/e^n=0.999
+  n=12  c_hull=    16379  at k=    14356 p=     155893  e^n=       162755  p/e^n=0.958
+  n=13  c_hull=    40543  at k=    37352 p=     445033  e^n=       442413  p/e^n=1.006
+  n=14  c_hull=   101251  at k=    92607 p=    1195247  e^n=      1202604  p/e^n=0.994
+  n=15  c_hull=   254053  at k=   235526 p=    3278837  e^n=      3269017  p/e^n=1.003
+  n=16  c_hull=   640483  at k=   589275 p=    8787917  e^n=      8886111  p/e^n=0.989
+  n=17  c_hull=  1622840  at k=  1531769 p=   24417233  e^n=     24154953  p/e^n=1.011
+  n=18  c_hull=  4133371  at k=  3934775 p=   66692579  e^n=     65659969  p/e^n=1.016
+  n=19  c_hull= 10578367  at k= 10022306 p=  179845447  e^n=    178482301  p/e^n=1.008
+All 19 values equal the table c_hull(1..19) in docs/PROOFS.md: True
+
+=== Extension: primes <= 1.3e11 (5296138250 primes, 1521 hull vertices; src/crosschecks/convex_hull.c, same algorithm with 128-bit cross products) ===
+Vertex counts for p <= x (the hull of primes <= 1.3e11 is the true hull for p <= 1e11, spacing of vertices there is ~1e8):
+  x =             10:  computed     3   McNew     3   match
+  x =            100:  computed     6   McNew     6   match
+  x =           1000:  computed    12   McNew    12   match
+  x =          10000:  computed    22   McNew    22   match
+  x =         100000:  computed    36   McNew    36   match
+  x =        1000000:  computed    65   McNew    65   match
+  x =       10000000:  computed   121   McNew   121   match
+  x =      100000000:  computed   223   McNew   223   match
+  x =     1000000000:  computed   413   McNew   413   match
+  x =    10000000000:  computed   756   McNew   756   match
+  x =   100000000000:  computed  1409   McNew  1409   match
+
+c_hull(n) = max_k (n*k - p_k), n = 1..24  (rigorous: Rosser-Schoenfeld => the maximum is attained for p <= e^(n+1.5) <= 1.19e11 < 1.3e11 for n <= 24).
+n = 25 would need primes up to e^(26.5) = 3.2e11, beyond the search range 1.3e11, so no value is claimed for it.
+'k_first/k_last' = smallest/largest index attaining the maximum (they differ exactly when the support line of slope n contains two hull vertices, i.e. the hull has an edge of slope exactly n).
+  n= 1 c_hull=         -1  k_first=         1 p=           2  p/e^n=0.7358   TIE: second vertex k=2 p=3
+  n= 2 c_hull=          1  k_first=         2 p=           3  p/e^n=0.4060   TIE: second vertex k=4 p=7
+  n= 3 c_hull=          5  k_first=         4 p=           7  p/e^n=0.3485   TIE: second vertex k=8 p=19
+  n= 4 c_hull=         13  k_first=         8 p=          19  p/e^n=0.3480   TIE: second vertex k=15 p=47
+  n= 5 c_hull=         37  k_first=        30 p=         113  p/e^n=0.7614
+  n= 6 c_hull=         83  k_first=        61 p=         283  p/e^n=0.7015
+  n= 7 c_hull=        194  k_first=       189 p=        1129  p/e^n=1.0295
+  n= 8 c_hull=        469  k_first=       409 p=        2803  p/e^n=0.9403
+  n= 9 c_hull=       1111  k_first=       906 p=        7043  p/e^n=0.8692
+  n=10 c_hull=       2743  k_first=      2688 p=       24137  p/e^n=1.0958
+  n=11 c_hull=       6698  k_first=      6041 p=       59753  p/e^n=0.9980   TIE: second vertex k=6045 p=59797
+  n=12 c_hull=      16379  k_first=     14356 p=      155893  p/e^n=0.9578
+  n=13 c_hull=      40543  k_first=     37352 p=      445033  p/e^n=1.0059
+  n=14 c_hull=     101251  k_first=     92607 p=     1195247  p/e^n=0.9939
+  n=15 c_hull=     254053  k_first=    235526 p=     3278837  p/e^n=1.0030
+  n=16 c_hull=     640483  k_first=    589274 p=     8787901  p/e^n=0.9889   TIE: second vertex k=589275 p=8787917
+  n=17 c_hull=    1622840  k_first=   1531769 p=    24417233  p/e^n=1.0109
+  n=18 c_hull=    4133371  k_first=   3934775 p=    66692579  p/e^n=1.0157
+  n=19 c_hull=   10578367  k_first=  10022306 p=   179845447  p/e^n=1.0076
+  n=20 c_hull=   27130829  k_first=  25369929 p=   480267751  p/e^n=0.9899   TIE: second vertex k=25369931 p=480267791
+  n=21 c_hull=   69814219  k_first=  65749196 p=  1310918897  p/e^n=0.9940
+  n=22 c_hull=  180215047  k_first= 170550038 p=  3571885789  p/e^n=0.9964
+  n=23 c_hull=  466362424  k_first= 443943345 p=  9744334511  p/e^n=1.0000
+  n=24 c_hull= 1209473911  k_first=1156822345 p= 26554262369  p/e^n=1.0025   TIE: second vertex k=1156822346 p=26554262393

@@ -1,0 +1,49 @@
+Best line found among lines whose MEDIAN point p lies in the bin x/exp(n) (all primes <= 4*exp(n)+100)
+bins of p/exp(n):   [0,.5) [.5,.8) [.8,1.0) [1.0,1.2) [1.2,1.5) [1.5,2) [2,3) [3,4]
+n=14  a=102:         28     56      102       87        50       37     27    21
+n=15  a=93:          29     41       80       93        57       38     24    17
+n=16  a=117:         25     50      107      117        67       40     30    26
+n=17  a=121:         24     38      121      110        52       28     19    16
+Counts fall off steadily away from exp(n); lines centred beyond 2*exp(n) have at most about a quarter of a(n) or less.
+
+Best line among lines with ALL points below 0.8*exp(n), resp. above 1.2*exp(n) (primes <= 4*exp(n)+100):
+n    a(n)  below  above
+10    52    19     18
+11    27    14     12
+12    79    21     34
+13    50    19     21
+14   102    46     48
+15    93    35     42
+16   117    41     52
+17   121    32     48
+
+Wider exhaustive search (all c, all primes <= 50*exp(n)) for n = 8..19: same maxima and same c (31,25,52,27,79,50,102,93,117,121,391,141).
+
+Observed span of the best line (last_prime - first_prime): span/(n*exp(2n/3)) lies between 0.73 and 3.36 for n = 8..26 (mean 1.71, no trend, see docs/HEURISTIC.md);
+span/(n^(3/4)*exp(3n/4)) lies between 0.34 and 1.95 but falls steadily with n.
+The cutoff 4*exp(n) exceeds the observed span by a factor 5..14 for n <= 14 and 41..540 for n >= 15.
+
+Independent cross-check with OEIS A376187 (src/crosschecks/crosscheck_A376187.py): for m = 2..45, the minimum largest prime over lines with
+exactly m prime points is attained by an integer-slope line (slopes 1..12) and our search reproduces all 44 listed values exactly;
+no integer-slope line gives a smaller value. In particular the best lines of slopes n = 1,2,3,4,6,7,8 (a(n) = 2,3,4,8,20,12,31) have the same
+largest primes as A376187(2,3,4,8,20,12,31) = 3,7,23,73,509,1627,4027.
+
+Intercept: c(n) agrees with n*R(exp(n)) - exp(n) (R = Riemann's prime counting function) to within about 0.5*sqrt(exp(n))
+for n = 6..26 except n = 14 (1.5*sqrt(exp(n))); see src/crosschecks/intercept_formula.py.
+
+Growth: least-squares slope of log(a(n)*phi(n)) against n is 0.336 for n = 12..24 (0.336 for n = 12..26), versus 1/3 in the conjectured
+formula a(n) ~ K*exp(n/3)/phi(n).
+
+Bound robustness: for n = 8..24 the values are the same with the bound prime(k) <= 1.5*exp(n) and prime(k) <= 4*exp(n);
+for n = 8..19 also with prime(k) <= 50*exp(n). The 79-point line etc. lie within a factor 1.36 of exp(n).
+
+Extended cross-check with A376187 (src/crosschecks/crosscheck_A376187_extended.py): for m = 47, 48, 50..58, 60, 62..65, 67..70, 76..79 the values listed by Alekseyev are reproduced exactly
+by integer-slope lines (slope 12, except m = 52 which is the slope-10 line with 52 points ending at 26947). The upper bounds a(46) <= 1231981 and a(49) <= 1273403
+(Corneth) are exactly the largest primes of slope-14 lines with 46 and 49 points. The same slope-14 family gives upper bounds for terms not listed on the page:
+a(59) <= 1274249, a(61) <= 1287431, a(66) <= 1294177, a(71) <= 1293529, a(72) <= 1294367, a(73) <= 1297447, a(74) <= 1304411, a(75) <= 1297853
+(lines with exactly m points; upper bounds only, other slopes are not searched).
+
+Wide all-intercept scans (src/search/wide_scan.c; every integer c is counted, uint8 counters with hash-table overflow, 0 out-of-range hits):
+n = 25: primes in [0.4, 2.5]*exp(25): maximum 1010, attained only at c = 3143446011.
+n = 26: primes in [0.5, 2.0]*exp(26): maximum 3368, attained only at c = 8186308831.
+So for n = 25, 26 no line anywhere in these wide windows (which contain all lines with points near exp(n)) beats the claimed values; the remaining parts of prime(k) <= 4*exp(n) were not scanned.
