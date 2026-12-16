@@ -1,4 +1,5 @@
 # Lines of integer slope in the prime number graph
+[![DOI](https://zenodo.org/badge/github/1496323919.svg)](https://doi.org/10.5281/zenodo.25200020)
 
 Code, data and proofs behind the OEIS sequence
 
