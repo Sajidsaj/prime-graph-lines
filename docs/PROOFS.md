@@ -121,7 +121,7 @@ For n = 6 the relaxation of T3 gives no usable upper bound (n divisible by 2*3 l
 c_hull(n) := max_k (n*k - prime(k)) is the support function of the lower convex hull of the prime graph; every line prime(k) = n*k - c has c <= c_hull(n).
 It is bound-free and exactly computable: by Rosser-Schoenfeld (Illinois J. Math. 6 (1962), Theorem 2, inequality (3.4), p. 69), pi(x) < x/(ln x - 3/2) for x > e^(3/2), so n*pi(x) - x < 0 for x > e^(n+3/2) and the maximum is attained below e^(n+1.5) (for n >= 2).
 n = 1..24: -1, 1, 5, 13, 37, 83, 194, 469, 1111, 2743, 6698, 16379, 40543, 101251, 254053, 640483, 1622840, 4133371, 10578367, 27130829, 69814219, 180215047, 466362424, 1209473911 (hull of all primes <= 1.3e11; e^(24+1.5) = 1.19e11 < 1.3e11, so n <= 24 is covered by the Rosser-Schoenfeld argument; see data/convex_hull_check.txt). Asymptotics (Theorem A) and the structure of the numbers are in FINDINGS.md.
-The best line of slope n lies close below this support line: c_hull(n) - c(n) = 0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572 (n = 1..24), about 0.1 to 2.2 times sqrt(exp(n)).
+(The same values for n = 25..27, 3143634039, 8186375345, 21356572033, are proved in docs/PROOF_A232879.md.) The best line of slope n lies close below this support line: c_hull(n) - c(n) = 0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572 (n = 1..24), about 0.1 to 2.2 times sqrt(exp(n)).
 
 ## Audit: what each result rests on (read this before quoting anything above)
 1. Span bound (T1). Two independent routes, both from published theorems: (a) Theorem 2 of Montgomery-Vaughan 1973 (p. 121),

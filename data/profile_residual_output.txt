@@ -1,0 +1,32 @@
+n=12: 17280 primes in the window; r(p) = h(p) - g_n(p): mean -0.0144 e^(n/2), sd 0.0280 e^(n/2) (theory 0.0297), skewness -0.10, excess kurtosis 0.23
+   empirical density of r     correlation level by level 0.948 (smoothed over 20 levels: 0.998);  mean real 26.58, mean model 26.60;  smoothed maximum: real depth 418, model depth 414 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.936 (smoothed over 20 levels: 0.995);  mean real 26.58, mean model 26.54;  smoothed maximum: real depth 418, model depth 420 (c_hull - c)
+   real a(n) = 79 at c = 15967 (depth 412);  prime-free model at that c: mu = 64.4 (smoothed), highest model peak 65.2
+n=13: 35068 primes in the window; r(p) = h(p) - g_n(p): mean -0.0115 e^(n/2), sd 0.0293 e^(n/2) (theory 0.0297), skewness 0.00, excess kurtosis 0.32
+   empirical density of r     correlation level by level 0.952 (smoothed over 60 levels: 0.999);  mean real 11.45, mean model 11.43;  smoothed maximum: real depth 723, model depth 725 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.946 (smoothed over 60 levels: 0.998);  mean real 11.45, mean model 11.42;  smoothed maximum: real depth 723, model depth 729 (c_hull - c)
+   real a(n) = 50 at c = 39825 (depth 718);  prime-free model at that c: mu = 33.5 (smoothed), highest model peak 33.7
+n=14: 71507 primes in the window; r(p) = h(p) - g_n(p): mean -0.0093 e^(n/2), sd 0.0300 e^(n/2) (theory 0.0297), skewness -0.03, excess kurtosis 0.01
+   empirical density of r     correlation level by level 0.915 (smoothed over 30 levels: 0.977);  mean real 31.50, mean model 31.52;  smoothed maximum: real depth 786, model depth 792 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.914 (smoothed over 30 levels: 0.977);  mean real 31.50, mean model 31.51;  smoothed maximum: real depth 786, model depth 792 (c_hull - c)
+   real a(n) = 102 at c = 98899 (depth 2352);  prime-free model at that c: mu = 60.8 (smoothed), highest model peak 67.5
+n=15: 145990 primes in the window; r(p) = h(p) - g_n(p): mean -0.0066 e^(n/2), sd 0.0306 e^(n/2) (theory 0.0297), skewness 0.01, excess kurtosis 0.12
+   empirical density of r     correlation level by level 0.894 (smoothed over 40 levels: 0.972);  mean real 30.21, mean model 30.25;  smoothed maximum: real depth 474, model depth 2297 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.891 (smoothed over 40 levels: 0.972);  mean real 30.21, mean model 30.25;  smoothed maximum: real depth 474, model depth 2304 (c_hull - c)
+   real a(n) = 93 at c = 253574 (depth 479);  prime-free model at that c: mu = 56.9 (smoothed), highest model peak 62.4
+n=16: 299465 primes in the window; r(p) = h(p) - g_n(p): mean -0.0042 e^(n/2), sd 0.0286 e^(n/2) (theory 0.0297), skewness -0.03, excess kurtosis 0.03
+   empirical density of r     correlation level by level 0.925 (smoothed over 40 levels: 0.969);  mean real 39.17, mean model 39.13;  smoothed maximum: real depth 1888, model depth 1884 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.924 (smoothed over 40 levels: 0.969);  mean real 39.17, mean model 39.13;  smoothed maximum: real depth 1888, model depth 1882 (c_hull - c)
+   real a(n) = 117 at c = 638591 (depth 1892);  prime-free model at that c: mu = 101.5 (smoothed), highest model peak 101.6
+n=17: 614852 primes in the window; r(p) = h(p) - g_n(p): mean -0.0028 e^(n/2), sd 0.0312 e^(n/2) (theory 0.0297), skewness -0.00, excess kurtosis 0.01
+   empirical density of r     correlation level by level 0.937 (smoothed over 80 levels: 0.970);  mean real 28.25, mean model 28.23;  smoothed maximum: real depth 1591, model depth 1573 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.937 (smoothed over 80 levels: 0.971);  mean real 28.25, mean model 28.22;  smoothed maximum: real depth 1591, model depth 1569 (c_hull - c)
+   real a(n) = 121 at c = 1621247 (depth 1593);  prime-free model at that c: mu = 99.0 (smoothed), highest model peak 99.3
+n=18: 1264015 primes in the window; r(p) = h(p) - g_n(p): mean -0.0022 e^(n/2), sd 0.0301 e^(n/2) (theory 0.0297), skewness 0.02, excess kurtosis 0.14
+   empirical density of r     correlation level by level 0.955 (smoothed over 30 levels: 0.967);  mean real 103.66, mean model 103.45;  smoothed maximum: real depth 1244, model depth 1148 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.955 (smoothed over 30 levels: 0.968);  mean real 103.66, mean model 103.46;  smoothed maximum: real depth 1244, model depth 1142 (c_hull - c)
+   real a(n) = 391 at c = 4132129 (depth 1242);  prime-free model at that c: mu = 310.9 (smoothed), highest model peak 318.0
+n=19: 2605067 primes in the window; r(p) = h(p) - g_n(p): mean -0.0015 e^(n/2), sd 0.0287 e^(n/2) (theory 0.0297), skewness 0.04, excess kurtosis -0.04
+   empirical density of r     correlation level by level 0.892 (smoothed over 90 levels: 0.921);  mean real 39.57, mean model 39.66;  smoothed maximum: real depth 11732, model depth 11637 (c_hull - c)
+   prime-free (zeros only)    correlation level by level 0.892 (smoothed over 90 levels: 0.921);  mean real 39.57, mean model 39.65;  smoothed maximum: real depth 11732, model depth 13701 (c_hull - c)
+   real a(n) = 141 at c = 10566544 (depth 11823);  prime-free model at that c: mu = 97.1 (smoothed), highest model peak 104.4

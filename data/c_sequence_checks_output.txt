@@ -1,0 +1,46 @@
+== 1. tabulated values (n = 1..24)
+c(n) <= c_hull(n) for all n (Theorem 1): OK
+delta(n) = c_hull(n) - c(n) = [0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572]
+delta(n) = 0 only for n = 1, 2: OK
+gcd(c(n), n) = 1 for all n <= 24 (Theorem 2): OK
+c(n) strictly increasing, n <= 24 (observation): OK
+delta(n)/exp(n/2), n = 8..24: min 0.110  max 2.145   mean n=8..14: 1.043   mean n=15..24: 0.352
+
+== 2. window of the best line (data/results.csv)
+(first+last)/2 / exp(n) for n = 12..24: min 0.993 max 1.019   (the best line is centred at exp(n))
+half-width / sqrt(2 n delta / exp(n)) = 0.80 median, 0.53 .. 1.16 (n = 8..24)
+
+== 3. bound invariance: (a(n), c(n)) for primes <= B*exp(n), all intercepts, n = 3..18
+n= 3  (a, c) = (4, 4) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 4  (a, c) = (8, 11) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 5  (a, c) = (8, 28) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 6  (a, c) = (20, 71) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 7  (a, c) = (12, 179) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 8  (a, c) = (31, 429) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n= 9  (a, c) = (25, 1061) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=10  (a, c) = (52, 2603) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=11  (a, c) = (27, 6497) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=12  (a, c) = (79, 15967) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=13  (a, c) = (50, 39825) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=14  (a, c) = (102, 98899) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=15  (a, c) = (93, 253574) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=16  (a, c) = (117, 638591) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=17  (a, c) = (121, 1621247) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+n=18  (a, c) = (391, 4132129) for B = 3/2, 2, 3, 4, 6, 8, 12 : OK
+
+== 4. whole prime graph, small n  (uses T1, T3, T4 of docs/PROOFS.md)
+n=3: every line with 4 points has its first point <= 11 (T3), hence all points <= 11 + Y(3) = 462 (T1).
+     lines among primes <= 462 with most points: [(4, 4), (5, 3)] OK (unique 4-point line c = 4, no 5-point line)
+n=4: c_hull(4) = 13; lines above c = 11 have all points < exp(5.5) = 244.7 (Rosser-Schoenfeld): c=13 has 5 points, c=12 has 0, c=11 has 8 OK
+n=4: window pattern of the 8-point line (16 primes 13..73): offsets [0, 4, 6, 10, 16, 18, 24, 28, 30, 34, 40, 46, 48, 54, 58, 60]
+     primes p <= 100 whose residue classes it covers completely: [] OK (empty = admissible, so the quantitative prime k-tuples conjecture would make it recur, as in PROOFS.md T5)
+n=3: window pattern of the 4-point line covers all classes mod [5] OK (not admissible: cannot recur)
+
+== 5. c_hull(n) - (n*R(exp(n)) - exp(n)), in units of exp(n/2)   (R = Riemann R function; numerical observation)
+n = 3..24: [0.543, 0.475, 0.815, 0.617, 0.505, 0.567, 0.384, 0.655, 0.716, 0.56, 0.51, 0.608, 0.623, 0.484, 0.222, 0.119, 0.706, 0.405, 0.034, 0.231, 0.522, 0.06]
+all positive: OK   min 0.034  max 0.815  mean 0.471
+
+== 6. scale of delta(n):  ln delta(n) = alpha*n + const;  delta ~ K*n*e^(n/3) predicts alpha = 1/3 + 1/n_mean (about 0.39), delta ~ e^(n/2) predicts 0.5 + 1/n
+real primes, n = 8..24: alpha = 0.398 +- 0.032
+real primes: delta/(n*e^(n/3)): geometric mean 0.45, min 0.15, max 1.58
+independent random model, medians, n = 10..22: alpha = 0.413 +- 0.010;  median depth/(n*e^(n/3)) = [0.99, 1.25, 1.21, 1.08, 1.17, 1.38, 1.24]

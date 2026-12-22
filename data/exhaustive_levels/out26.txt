@@ -1,0 +1,10 @@
+n=26 P=floor(4e^n)=782918437715 pi(P)=29717917969 last prime=782918437667 h(end)=-10252570473 cmin=-10694984865 cmax=8186375345 levels=18881360211 T=3368
+46 chunks of 2^34, chunk counts sum to pi(P)
+stage 0 scan done
+stage 0: buckets(256)=73755314 total mass=29717917969 max load=379157  load>=T: 468109   load>=T/2: 1820893
+stage 1 scan done
+stage 1: sub-buckets(16)=7489744  load>=T: 31993
+stage 2 scan done
+stage 2: exact counts for 511888 levels;  levels with N(c) >= T: 1
+LEVEL 8186308831 3368
+RESULT n=26  a(n)=3368  c(n)=8186308831  number of levels attaining it=1  (over ALL c, primes <= 782918437715)

@@ -1,0 +1,4 @@
+MAXH 21356572033 at p=531775155419 k=20486360276 (sieved to 2394217082708)
+seg 1140736/1141652
+primes in window 68652465036, last k=87174617329
+profile lines (c, count) identical to the short scan data/profile_scans/profile_n27.txt.gz: yes (cmp)

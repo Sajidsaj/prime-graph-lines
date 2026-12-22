@@ -47,3 +47,5 @@ Wide all-intercept scans (src/search/wide_scan.c; every integer c is counted, ui
 n = 25: primes in [0.4, 2.5]*exp(25): maximum 1010, attained only at c = 3143446011.
 n = 26: primes in [0.5, 2.0]*exp(26): maximum 3368, attained only at c = 8186308831.
 So for n = 25, 26 no line anywhere in these wide windows (which contain all lines with points near exp(n)) beats the claimed values; the remaining parts of prime(k) <= 4*exp(n) were not scanned.
+
+Update 21 December 2026: n = 25, 26, 27 were also computed exhaustively over all integers c and all primes <= 4*exp(n) (src/search/exh_levels.cpp, docs/EXHAUSTIVE_LEVELS.md): a(25) = 1010 at c = 3143446011, a(26) = 3368 at c = 8186308831, a(27) = 2739 at c = 21356506643; no other level reaches these counts. The wide-window scans above found the same lines.

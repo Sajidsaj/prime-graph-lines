@@ -1,0 +1,15 @@
+PRE-REGISTERED PREDICTION FOR n = 27   (written 20 December 2026, BEFORE any computation reaching e^27 existed)
+method: src/structure/profile_theory.py (first 2000 zeros of zeta, m in {1,2,3,5,6}); calibration constant 0.0510 e^(n/2) taken from n = 12..24 only (as for n = 25, 26)
+
+c_hull(27) = max_k (27 k - p_k)  (= -A232879(27))
+   g_max = 21356528997  (maximum of the explicit-formula curve; x_argmax = 1.002293 e^27)
+   prediction            = g_max + 0.0510 e^(n/2) = 21356566198
+   +- 28447 (2.5 x 0.0156 e^(n/2), the interval used for n = 25, 26);  cautious reading +- 40118 (2.5 x 0.022 e^(n/2))
+
+count profile m_27(c), model (prime-free), three highest ridge peaks (c, expected number of points on the line, smoothed over 5 phi(n) = 90 levels):
+   c = 21356497469  mu = 2197.1
+   c = 21356310482  mu =  844.7
+   c = 21355983167  mu =  744.4
+prediction (Section 3.3 of docs/PROFILE.md): the best intercept c(27) lies within 0.054 e^(n/2) = 39400 of one of these three peaks
+   (most likely, 11 of 17 times so far, the first); a(27) = 1.1 .. 1.9 x mu_peak, i.e. about 2400 .. 4200 if the first peak wins (mean ratio 1.38 -> about 3000).
+test: ./profile_dump 27 0.9 1.1 21354000000 21356700000   (about 15 minutes; prints MAXH = c_hull(27) restricted to primes <= 1.1 e^27, then every level with its count)

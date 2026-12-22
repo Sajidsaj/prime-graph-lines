@@ -2,7 +2,7 @@
 
 The lines counted by a(n) - integer slope n, points close to x = exp(n), where the tangent of y = li(x) has slope n - are the lines used by C. Pomerance (Math. Comp. 33 (1979), Theorem 4.1)
 to prove that the prime number graph contains k collinear points for every k, and by Kominers-Mrazovic-Pomerance-Sole (arXiv:2605.22752, proofs of Theorems 3 and 5) in the case (b, a) = (1, 0)
-of their Farey construction. What this repository adds is the exact computation of the maximum number of points on such a line for n <= 24 (with the bound prime(k) <= 4 exp(n)), the proof that
+of their Farey construction. What this repository adds is the exact computation of the maximum number of points on such a line for n <= 27 (with the bound prime(k) <= 4 exp(n)), the proof that
 a(1..4) hold over the whole graph and 8 <= a(5) <= 10 there, and the numerical evidence (see README.md). Known lower bounds for a(n): at least n/10 for large n (Pomerance), and by the KMPS argument about e^(n/4)/n^(3/2)
 under RH (my reading, see REFERENCES.md). Our data a(24) = 2572 is far above these, as expected.
 

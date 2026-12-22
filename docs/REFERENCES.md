@@ -1,6 +1,6 @@
 # References
 
-## Origin of the lines counted by a(n)  (please credit)
+## Origin of the lines counted by a(n)
 * C. Pomerance, "The prime number graph", Math. Comp. 33 (1979), no. 145, 399-408.
   **Theorem 4.1** (p. 403-404): for every k there are k collinear points on the prime number graph. The proof works in the inverse graph {(p_n, n)}: with u = e^k and v = u + u/log u it takes
   the parallelogram T between x = u, x = v and the two lines of slope 1/k through (u, li(u) + 2u/log^4 u) and (u, li(u) - 3u/log^4 u), and the lines of slope 1/k through lattice points of T,
@@ -39,6 +39,7 @@
 * L. J. Lander, T. R. Parkin, Math. Comp. 21 (1967), 489 (as cited in Dubner et al.).
 
 ## Related OEIS entries and further citations
-* OEIS A232879 (John R. Phelan, Dec 2013; a(16)-a(21) by T. D. Noe): y-intercepts of the integer-slope lines tangent to the prime graph from below; equal to -c_hull(n) of docs/FINDINGS.md Section 3. Terms n = 1..21 compared with this repository's table: identical.
+* OEIS A232879 (John R. Phelan, Dec 2013; a(16)-a(21) by T. D. Noe): y-intercepts of the integer-slope lines tangent to the prime graph from below; equal to -c_hull(n) of docs/FINDINGS.md Section 3. Terms n = 1..21 compared with this repository's table: identical. Terms 22..27 are proved in docs/PROOF_A232879.md.
+* Bounds used in docs/PROOF_A232879.md: J. B. Rosser, L. Schoenfeld, "Approximate formulas for some functions of prime numbers", Illinois J. Math. 6 (1962), 64-94, Theorem 2, inequality (3.4), p. 69: pi(x) < x/(log x - 3/2) for x > e^(3/2). P. Dusart, "Estimates of some functions over primes without R.H.", arXiv:1002.0442v1 (2010), Theorem 6.9, inequality (6.5): pi(x) <= (x/ln x)(1 + 1.2762/ln x) for x > 1 (also (6.6), (6.7)). L. Panaitopol, "Inequalities concerning the function pi(x): Applications", Acta Arith. 94 (2000), 373-381, Theorem 1, inequality (11): pi(x) < x/(log x - 1 - (log x)^(-1/2)) for x >= 6.
 * OEIS A373813 (line cover; solver J. G. Mikkelsen https://github.com/jespergran98/prime-line-cover , Zenodo 10.5281/zenodo.20096556), A376187, A376188, A376190, A393445. The only independent recomputation here is the A376187 cross-check (src/crosschecks/crosscheck_A376187*.py).
 * P. X. Gallagher, "On the distribution of primes in short intervals", Mathematika 23 (1976), 4-9 (Poisson distribution of primes in short intervals under a uniform prime k-tuples hypothesis).

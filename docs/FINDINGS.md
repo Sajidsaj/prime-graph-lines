@@ -51,8 +51,8 @@ n  c_hull(n)       n  c_hull(n)            n  c_hull(n)
 7  194             15  254053              23  466362424
 8  469             16  640483              24  1209473911
 ```
-(n = 25 would need primes up to e^26.5 = 3.2e11; the run stopped at 1.3e11, so no rigorous value is claimed for n = 25.)
-The maximizing prime p* satisfies p*/e^n in [0.34, 1.10] for n <= 10 and in [0.957, 1.016] for 11 <= n <= 24.
+(This run stopped at 1.3e11. Update 21 December 2026: n = 25, 26, 27 were later computed by three independent programs over all primes < 2.4e12 (> e^(27+1.5)): c_hull(25..27) = 3143634039, 8186375345, 21356572033, with p/e^n = 0.9926, 1.0003, 0.9995; see `docs/PROOF_A232879.md`, `docs/INDEPENDENT_CHECK.md`.)
+The maximizing prime p* satisfies p*/e^n in [0.34, 1.10] for n <= 10 and in [0.957, 1.016] for 11 <= n <= 27.
 
 **[Computed] Integer-slope hull edges.** For n = 1, 2, 3, 4, 11, 16, 20, 24 (and no other n <= 24) the maximum is attained at two hull vertices, i.e. the lower hull of the prime graph has an edge of slope exactly n:
 n=11: primes 59753 and 59797 (k = 6041 and 6045, three primes between); n=16: consecutive primes 8787901 and 8787917 (gap 16);
@@ -74,26 +74,26 @@ With E << e^(n+3/2) * exp(-c*sqrt(n)) (de la Vallee-Poussin) this gives the firs
 [Computed] Check of the expansion (n = 19): sum up to K = 5 is 10,580,276 against c_hull(19) = 10,578,367 (0.02%).
 Theorem A is a modest statement (it is essentially the prime number theorem at second order). It is the only fully proved formula found; it says where the top of the walk W_n is.
 
-**c_hull(n) is already in the OEIS as A232879** (John R. Phelan, Dec 2013; terms up to n = 21 by T. D. Noe): there it is the y-intercept b of the line y = n*x + b that is tangent to the curve y = prime(k) from below, so A232879(n) = -c_hull(n). The terms n = 1..21 given there are identical to the table above (checked term by term, with the sign reversed). Credit for the sequence and for those terms belongs to its authors. What this repository adds is (i) the terms n = 22, 23, 24, i.e. A232879(22..24) = -180215047, -466362424, -1209473911; (ii) the argument (PROOFS.md, Rosser-Schoenfeld 1962) that the maximum is attained for primes below exp(n + 3/2), so that a value is rigorous as soon as all primes up to that limit have been examined (for n = 20 and 21 this needs primes up to 2.2e9 and 5.9e9; the OEIS comment says 'verified for primes less than 2*10^9', which this criterion covers for n <= 19; the run here covers n <= 24); and (iii) Theorem A. It is therefore not proposed as a new sequence.
+**c_hull(n) is already in the OEIS as A232879** (John R. Phelan, Dec 2013; terms up to n = 21 by T. D. Noe): there it is the y-intercept b of the line y = n*x + b that is tangent to the curve y = prime(k) from below, so A232879(n) = -c_hull(n). The terms n = 1..21 given there are identical to the table above (checked term by term, with the sign reversed). Credit for the sequence and for those terms belongs to its authors. What this repository adds is (i) the terms n = 22, ..., 27, i.e. A232879(22..27) = -180215047, -466362424, -1209473911, -3143634039, -8186375345, -21356572033; (ii) the argument (PROOFS.md, Rosser-Schoenfeld 1962) that the maximum is attained for primes below exp(n + 3/2), so that a value is rigorous as soon as all primes up to that limit have been examined (for n = 20 and 21 this needs primes up to 2.2e9 and 5.9e9; the OEIS comment says 'verified for primes less than 2*10^9', which this criterion covers for n <= 19; the runs here cover n <= 27, see docs/PROOF_A232879.md); and (iii) Theorem A. It is therefore not proposed as a new sequence.
 The list of n for which the hull has an edge of slope exactly n (1, 2, 3, 4, 11, 16, 20, 24; known only up to 24) is only an observation, too short and of unknown completeness for an OEIS entry.
 
 ## 4. Where the best line sits: c(n) = n*R(e^n) - e^n + O(e^(n/2))   [Numerical]
 
 R is Riemann's function R(x) = sum mu(m)/m * li(x^(1/m)).
 Using mpmath, `src/structure/structure_checks.py` and the table below compare the true intercept c(n) of the best line with n*R(e^n) - e^n.
-Values of (c(n) - (n*R(e^n) - e^n)) / e^(n/2) for n = 3..26:
+Values of (c(n) - (n*R(e^n) - e^n)) / e^(n/2) for n = 3..27:
 
 ```
 n=3  0.32  n=4  0.20  n=5  0.08  n=6  0.02  n=7  0.05  n=8 -0.17  n=9 -0.17  n=10 -0.29  n=11 -0.11  n=12 -0.46  n=13 -0.57  n=14 -1.54
-n=15 0.36  n=16 -0.15 n=17 -0.10 n=18 -0.03 n=19 -0.18 n=20  0.30 n=21 -0.31 n=22 -0.17 n=23  0.33 n=24 -0.15 n=25 -0.48 n=26 -0.13
+n=15 0.36  n=16 -0.15 n=17 -0.10 n=18 -0.03 n=19 -0.18 n=20  0.30 n=21 -0.31 n=22 -0.17 n=23  0.33 n=24 -0.15 n=25 -0.48 n=26 -0.13 n=27  0.18
 ```
-All 24 values lie in [-1.54, 0.36] (mean -0.14, standard deviation 0.38): the intercept of the best line is predicted to within about half of e^(n/2), i.e. to a relative error of about 1e-5 at n = 24. For n = 25, 26 the intercepts are those of the lower-bound lines found by `src/search/wide_scan.c` (the formula was not used to find them).
+All 25 values lie in [-1.54, 0.36] (mean -0.13, standard deviation 0.38): the intercept of the best line is predicted to within about half of e^(n/2), i.e. to a relative error of about 1e-5 at n = 24. For n = 25, 26, 27 the intercepts are those of the exact best lines (`docs/EXHAUSTIVE_LEVELS.md`; the formula was not used to find them).
 With li instead of R the offset is systematic: (c(n) - (n*li(e^n) - e^n))/e^(n/2) lies in [-2.9, -0.8] with mean -1.6. Part of this is li(x) - R(x), which is about li(sqrt x)/2 and contributes about -e^(n/2) after multiplication by n; the rest is the depth delta(n) of the best line below the hull (below).
 [Heuristic reason] pi(x) = R(x) + (oscillating terms from the zeta zeros of size about sqrt(x)/log x), so n*pi(x) - x = n*R(x) - x + O(sqrt(x)) near x = e^n, and the best line sits just below the top of this parabola.
 The hull value c_hull(n) is about 0.5*e^(n/2) above the same prediction ((c_hull - (n*R(e^n) - e^n))/e^(n/2) lies in [0.03, 0.82], mean 0.47, for n = 3..24), as expected for a maximum over many fluctuating candidates.
 Use: to look for the best line for larger n one only needs intercepts c with |c - (n*R(e^n) - e^n)| <= 2*e^(n/2) (a search heuristic, not a proof).
 
-**Depth below the support line.** [Computed] delta(n) = c_hull(n) - c(n) = 0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572 (n = 1..24).
+**Depth below the support line.** [Computed] delta(n) = c_hull(n) - c(n) = 0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572, 188028, 66514, 65390 (n = 1..27).
 [Numerical] delta(n)/e^(n/2) lies between 0.11 and 0.89 for n >= 15 (mean 0.35) and delta(n)/(n*e^(n/3)) between 0.15 and 1.11 (mean 0.46, no visible trend); the walk heuristic of Section 5 predicts a size of order n*e^(n/3). Twenty-four data points cannot separate the two scalings.
 
 ## 5. The size of a(n): a(n) ~ K * e^(n/3) / phi(n), K about 6   [Numerical + Heuristic]
@@ -103,7 +103,7 @@ So the exponent of phi(n) is -1 within one standard error and the exponent of n 
 K(n) = a(n)*phi(n)/e^(n/3) for n = 5..24: 6.04, 5.41, 6.98, 8.62, 7.47, 7.42, 6.90, 5.79, 7.87, 5.76, 5.01, 4.52, 6.70, 5.82, 4.51, 5.68, 6.42, 6.99, 5.18, 6.90 (geometric mean for n = 8..20: 6.19; sd of log K: 0.21).
 This also explains why a(n) is not monotone (a(7) = 12 < a(6) = 20; a(23) = 503 < a(22) = 1069): slopes with many small prime factors are the good ones. For example n = 6, 12, 18, 24 all have phi(n)/n = 1/3 and give 20, 79, 391, 2572, while the primes n = 7, 13, 17, 19, 23 give 12, 50, 121, 141, 503.
 
-**[Numerical] Hold-out test.** K fitted on n = 8..20 only, then used to predict n = 21..26:
+**[Numerical] Hold-out test.** K fitted on n = 8..20 only, then used to predict n = 21..27:
 
 ```
 n   phi  predicted  actual   actual/predicted
@@ -111,16 +111,17 @@ n   phi  predicted  actual   actual/predicted
 22  10      947      1069        1.13
 23  22      601       503        0.84
 24   8     2306      2572        1.12
-25  20     1287      1010 (lower bound)  0.78
-26  12     2994      3368 (lower bound)  1.12
+25  20     1287      1010                0.78
+26  12     2994      3368                1.12
+27  18     2787      2739                0.98
 ```
-Five of the six are within one standard deviation (21%) of the prediction; n = 25 is 1.2 standard deviations below, but it is a lower bound (n = 25, 26 come from a restricted search, so the ratios there are lower bounds).
+Six of the seven are within one standard deviation (21%) of the prediction; n = 25 is 1.2 standard deviations below (n = 25, 26, 27 are exact values, see EXHAUSTIVE_LEVELS.md).
 
 **[Heuristic] Derivation of e^(n/3) and 1/phi(n).** Near x = e^n the step n - g_k of W_n has mean n - log x and standard deviation about n (gaps are roughly exponential with mean n). Moving j steps away from the peak index (k about e^n/n) the mean step is about -j*n*e^(-n), i.e. a parabolic drift of total size n*e^(-n)*j^2/2, against a diffusive fluctuation n*sqrt(j). They balance at j = M with M^(3/2) = e^n, i.e. M = e^(2n/3). A walk with step deviation n spends about sqrt(M)/n steps per integer level, and only a fraction phi(n)/n of the levels is reachable (Proposition 1), so the visits to a reachable level number about (sqrt(M)/n)*(n/phi(n)) = e^(n/3)/phi(n) times a constant. The factor n cancels.
 
 **[Computed + Heuristic] Random-model check** (`src/structure/random_model.c`, `src/structure/analyze_random_model.py`, raw output `data/random_model/random_model_mode1.txt`, `random_model_mode0.txt`, summary `random_model_results.txt`). Model: every integer m coprime to n in a window of +-5*n*e^(2n/3) around e^n is called "prime" independently with probability (n/phi(n))/log m; the walk n*k - m_k is built and its maximal level count is recorded (100 samples for n <= 20, 40 for n = 21..23, 25 for n = 24, 12 for n = 25, 10 for n = 26).
-* The model reproduces the dependence on n and on phi(n): K_sim = mean*phi(n)/e^(n/3) is 4.3..5.8 (about 5.0), against 4.5..8.6 for the true values (average about 5.9). The true a(n) lies inside the simulated range for n = 12..23 and n = 25, but **above every simulated value at n = 24** (25 samples, simulated maximum 2245, true value 2572) and at n = 26 (10 samples, simulated maximum 2586, true lower bound 3368).
-  The mean ratio true/simulated mean is 1.10 for n = 12..19 and 1.30 for n = 20..26 (n = 25, 26 are lower bounds): the model captures the exponent and the phi(n) dependence but **underestimates the constant by 20-50% for large n**.
+* The model reproduces the dependence on n and on phi(n): K_sim = mean*phi(n)/e^(n/3) is 4.3..5.8 (about 5.0), against 4.5..8.6 for the true values (average about 5.9). The true a(n) lies inside the simulated range for n = 12..23 and n = 25, but **above every simulated value at n = 24** (25 samples, simulated maximum 2245, true value 2572) and at n = 26 (10 samples, simulated maximum 2586, true value 3368).
+  The mean ratio true/simulated mean is 1.10 for n = 12..19 and 1.30 for n = 20..26 (no simulation was run for n = 27): the model captures the exponent and the phi(n) dependence but **underestimates the constant by 20-50% for large n**.
   A wider window (+-12 instead of +-5 times n*e^(2n/3); n = 22: 40 samples, mean 675 against 742; n = 24: 12 samples, mean 1745 against 1710; files `data/random_model/random_model_hf12_n22.txt`, `random_model_hf12_n24.txt`) gave no higher values, so truncation of the window is not the cause.
 * **[Computed] Test 1 of the missing ingredient: pair correlations (Hardy-Littlewood 1923, Section 5.3, Conjecture B).** The number of prime pairs p, p+d carries the extra factor of the product over odd primes q | d of (q-1)/(q-2), and two points of a line of slope n are at a distance divisible by n.
   `src/structure/random_model_sieved.c` builds this in: "primes" are the integers coprime to every prime q in S = {q <= z} u {q | n}, each chosen independently with probability C/log m, C = prod over q in S of (1-1/q)^(-1) (density 1/log m as before; pair correlations carry the Hardy-Littlewood factor for the primes in S). z = 1 is the model above. Results (`data/random_model/sieved_sweep.txt`, `sieved_sweep_summary.txt`; 100 samples for n = 18, 20; 40, 30, 20-22 for n = 21, 22, 24):
@@ -156,7 +157,7 @@ This is evidence for the heuristic, not a proof.
 
 * No closed formula or recurrence for a(n), and no reason to expect one: a(n) is a maximum of a local time of the walk W_n.
 * No proof of the e^(n/3) growth; the best unconditional lower bound is linear in n.
-* No new exact value beyond n = 24 (a(25), a(26) are lower bounds), and no whole-graph value for n >= 5 (a(5) is only bracketed in 8..10).
+* No exact value beyond n = 27 (a(25) = 1010, a(26) = 3368, a(27) = 2739 are exact since 21 December 2026, EXHAUSTIVE_LEVELS.md), and no whole-graph value for n >= 5 (a(5) is only bracketed in 8..10).
 * No unconditional upper bound better than the trivial ones for the bounded definition.
 Theorem A, the support-function table, the integer-slope hull edges, and the numerical laws of Sections 4-5 are the only structural results from this work; only Theorem A and Propositions 1-2 are proofs.
 

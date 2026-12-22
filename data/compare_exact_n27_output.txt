@@ -1,0 +1,12 @@
+n=27  c_hull = 21356572033 (MAXH line);  levels with count>0: 1714495
+max count over c in [21354000001, 21356572033]: 2739 at c = [np.int64(21356506643)]  (depth c_hull - c = [65390], in e^(n/2): ['0.090'])
+top levels: [(21356506643, 2739, 65390), (21356506672, 2723, 65361), (21356506249, 2721, 65784), (21356506649, 2718, 65384), (21356506645, 2718, 65388), (21356506633, 2711, 65400), (21356506222, 2709, 65811), (21356506658, 2707, 65375)]
+correlation level by level on [c_hull - 3 e^(n/2), c_hull], admissible levels (1458833): 0.859; mean real 388.90 mean model 389.20
+smoothed (90 levels) correlation 0.860; smoothed real maximum 2616.5 at depth 65369; smoothed model maximum 2197.1 at depth 74564
+model ridge peaks (c, depth, height) and real smoothed value at the same place:
+   c=21356497469 depth 74564  model 2197.1   real smoothed 2271.6  real max within +-108 levels: 2393
+   c=21356310482 depth 261551  model 844.7   real smoothed 613.5  real max within +-108 levels: 685
+   c=21355983167 depth 588866  model 744.4   real smoothed 248.8  real max within +-108 levels: 287
+   c=21355401056 depth 1170977  model 346.1   real smoothed 9.1  real max within +-108 levels: 22
+   c=21354522316 depth 2049717  model 237.9   real smoothed 419.7  real max within +-108 levels: 471
+ratio a / mu(top peak) = 1.25 ; a / mu at the real argmax = 1.28

@@ -23,5 +23,6 @@ n,a_n,c,first_k,last_k,first_prime,last_prime,points,status
 22,1069,180191043,168854477,174302528,3534607451,3654464573,1069,exact: exhaustive over all primes <= 4*exp(n)
 23,503,466343633,442044528,447175262,9700680511,9818687393,503,exact: exhaustive over all primes <= 4*exp(n)
 24,2572,1209439339,1149788048,1162811912,26385473813,26698046549,2572,exact: exhaustive over all primes <= 4*exp(n)
-25,1010,3143446011,2972655746,3030796966,71172947639,72626478139,1010,lower bound (restricted window search)
-26,3368,8186308831,7809253677,7865004918,194854286771,196303819037,3368,lower bound (restricted window search)
+25,1010,3143446011,2972655746,3030796966,71172947639,72626478139,1010,exact: exhaustive over all integers c (coarse-to-fine count over all primes <= 4*exp(n), docs/EXHAUSTIVE_LEVELS.md)
+26,3368,8186308831,7809253677,7865004918,194854286771,196303819037,3368,exact: exhaustive over all integers c (coarse-to-fine count over all primes <= 4*exp(n), docs/EXHAUSTIVE_LEVELS.md)
+27,2739,21356506643,20468598358,20564418510,531295649023,533882793127,2739,exact: exhaustive over all integers c (coarse-to-fine count over all primes <= 4*exp(n), docs/EXHAUSTIVE_LEVELS.md)

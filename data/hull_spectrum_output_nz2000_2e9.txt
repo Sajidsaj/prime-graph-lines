@@ -1,0 +1,100 @@
+hull vertices: 506 (LIMIT 2e+09), rigorous for s <= 19.916;  2000 zeta zeros, gamma_1 = 14.134725, gamma_2000 = 2515.286
+
+== A. theta(s), real s in [10, 19.92], 2480 grid points
+theta: mean 0.378  sd 0.176  min -0.205  max 0.787
+linear part C(s) = -2 sum Re(e^(i gamma s)/rho) with the first J zeros:  correlation with theta, and sd of theta - C
+  J =    1   corr = 0.478   mean(theta - C) = 0.376  sd(theta - C) = 0.155
+  J =    2   corr = 0.576   mean(theta - C) = 0.376  sd(theta - C) = 0.145
+  J =    3   corr = 0.602   mean(theta - C) = 0.376  sd(theta - C) = 0.143
+  J =    5   corr = 0.617   mean(theta - C) = 0.376  sd(theta - C) = 0.143
+  J =    8   corr = 0.618   mean(theta - C) = 0.377  sd(theta - C) = 0.147
+  J =   12   corr = 0.605   mean(theta - C) = 0.376  sd(theta - C) = 0.152
+  J =   20   corr = 0.593   mean(theta - C) = 0.376  sd(theta - C) = 0.159
+  J =   50   corr = 0.564   mean(theta - C) = 0.376  sd(theta - C) = 0.171
+  J = 2000   corr = 0.509   mean(theta - C) = 0.377  sd(theta - C) = 0.194
+same with a scale-dependent cut: only zeros with gamma <= kappa * e^(s/4) (these stay in phase over the window of the maximum):
+  kappa = 1   corr = 0.655   mean(theta - C) = 0.379  sd(theta - C) = 0.137
+  kappa = 2   corr = 0.617   mean(theta - C) = 0.377  sd(theta - C) = 0.153
+  kappa = 4   corr = 0.562   mean(theta - C) = 0.377  sd(theta - C) = 0.172
+
+== B. Fourier analysis of theta(s) - mean, s in [10, 19.92]
+largest peaks of the amplitude spectrum (Hann window; resolution about 1.27), nearest zero gamma_j:
+  omega =  14.21  amplitude 0.122     nearest zero gamma_1 = 14.13  (distance 0.08)
+  omega =  20.99  amplitude 0.089     nearest zero gamma_2 = 21.02  (distance 0.03)
+  omega =   0.61  amplitude 0.065     nearest zero gamma_1 = 14.13  (distance 13.52)
+  omega =  25.18  amplitude 0.046     nearest zero gamma_3 = 25.01  (distance 0.17)
+  omega =  33.39  amplitude 0.041     nearest zero gamma_5 = 32.94  (distance 0.45)
+  omega =  30.66  amplitude 0.036     nearest zero gamma_4 = 30.42  (distance 0.24)
+  omega =  18.62  amplitude 0.033     nearest zero gamma_2 = 21.02  (distance 2.40)
+  omega =  28.70  amplitude 0.032     nearest zero gamma_4 = 30.42  (distance 1.72)
+  omega =   2.89  amplitude 0.032     nearest zero gamma_1 = 14.13  (distance 11.24)
+  omega =   5.71  amplitude 0.030     nearest zero gamma_1 = 14.13  (distance 8.42)
+median amplitude over omega in (8, 60): 0.015
+amplitude of the spectrum AT the zeros (window as above) and at midpoints between consecutive zeros:
+  gamma_1 = 14.135  amplitude at zero 0.121   at midpoint to next zero (omega = 17.58) 0.016   predicted 2/|rho| = 0.141
+  gamma_2 = 21.022  amplitude at zero 0.089   at midpoint to next zero (omega = 23.02) 0.019   predicted 2/|rho| = 0.095
+  gamma_3 = 25.011  amplitude at zero 0.044   at midpoint to next zero (omega = 27.72) 0.024   predicted 2/|rho| = 0.080
+  gamma_4 = 30.425  amplitude at zero 0.033   at midpoint to next zero (omega = 31.68) 0.012   predicted 2/|rho| = 0.066
+  gamma_5 = 32.935  amplitude at zero 0.034   at midpoint to next zero (omega = 35.26) 0.007   predicted 2/|rho| = 0.061
+  gamma_6 = 37.586  amplitude at zero 0.022   at midpoint to next zero (omega = 39.25) 0.014   predicted 2/|rho| = 0.053
+  gamma_7 = 40.919  amplitude at zero 0.013   at midpoint to next zero (omega = 42.12) 0.016   predicted 2/|rho| = 0.049
+  gamma_8 = 43.327  amplitude at zero 0.015   at midpoint to next zero (omega = 45.67) 0.012   predicted 2/|rho| = 0.046
+least squares fit of theta(s) on 1, cos(gamma_j s), sin(gamma_j s), j = 1..6 (frequencies fixed to the zeros), versus the explicit-formula coefficients
+  constant = 0.377   (the 'excess of the maximum')
+  j=1 gamma= 14.135  fit cos +0.033 sin -0.122   theory cos -0.005 sin -0.141   amplitude fit 0.126 theory 0.141   phase difference +0.30 rad
+  j=2 gamma= 21.022  fit cos -0.002 sin -0.083   theory cos -0.002 sin -0.095   amplitude fit 0.083 theory 0.095   phase difference +0.00 rad
+  j=3 gamma= 25.011  fit cos -0.005 sin -0.046   theory cos -0.002 sin -0.080   amplitude fit 0.047 theory 0.080   phase difference -0.09 rad
+  j=4 gamma= 30.425  fit cos +0.008 sin -0.033   theory cos -0.001 sin -0.066   amplitude fit 0.034 theory 0.066   phase difference +0.25 rad
+  j=5 gamma= 32.935  fit cos +0.001 sin -0.031   theory cos -0.001 sin -0.061   amplitude fit 0.031 theory 0.061   phase difference +0.04 rad
+  j=6 gamma= 37.586  fit cos +0.005 sin -0.020   theory cos -0.001 sin -0.053   amplitude fit 0.020 theory 0.053   phase difference +0.25 rad
+free-frequency fit of three sinusoids (start at the zeros): omega_1..3 = 14.204, 21.013, 25.136;  true gamma_1..3 = 14.135, 21.022, 25.011;  relative differences +0.5%, -0.0%, +0.5%
+  R^2 of this 6-zero fit: 0.429;   R^2 when the theory coefficients (constant fitted) are used instead of the fitted ones: 0.328
+
+== C. nonlinear prediction (NZ = 2000 zeros), calibrated on integer slopes n = 12..19, tested at non-integer s
+integer n = 12..19: mean(pred - actual) = -0.052, sd = 0.016 (n = 10..19: correlation 0.991)
+non-integer s (30 values, s = 10.25 .. 19.75): correlation(actual, predicted) = 0.992;  prediction error (bias-corrected): mean 0.012  sd 0.023  max |err| 0.075  (units e^(s/2));  spread of theta_actual: sd 0.178
+fraction of the non-integer errors inside +-2.5*sd of the integer calibration (0.041): 0.97
+   s      theta_actual  theta_pred(bias-corrected)  error
+same for s >= 12 only: error mean 0.004 sd 0.018 max |err| 0.040; for s < 12: sd 0.016
+  10.25      0.599      0.674      0.075
+  10.50      0.429      0.465      0.036
+  10.75      0.583      0.624      0.041
+  11.25      0.287      0.328      0.041
+  11.50      0.500      0.540      0.040
+  11.75      0.243      0.266      0.024
+  12.25      0.445      0.482      0.036
+  12.50      0.357      0.380      0.023
+  12.75      0.672      0.632     -0.040
+  13.25      0.376      0.402      0.026
+  13.50      0.235      0.232     -0.003
+  13.75      0.495      0.496      0.002
+  14.25      0.578      0.581      0.003
+  14.50      0.429      0.459      0.030
+  14.75      0.081      0.091      0.010
+  15.25      0.251      0.250     -0.001
+  15.50      0.484      0.485      0.001
+  15.75      0.512      0.523      0.011
+  16.25      0.344      0.363      0.019
+  16.50      0.247      0.250      0.003
+  16.75      0.383      0.382     -0.001
+  17.25      0.715      0.711     -0.003
+  17.50      0.567      0.590      0.023
+  17.75      0.332      0.313     -0.019
+  18.25      0.320      0.330      0.010
+  18.50      0.704      0.689     -0.015
+  18.75      0.134      0.131     -0.003
+  19.25     -0.004     -0.020     -0.016
+  19.50      0.194      0.212      0.018
+  19.75      0.441      0.422     -0.019
+
+== D. location of the maximum: the predicted function g(x) = n*smooth(x) - x + n/2, evaluated at the TRUE hull vertex prime, versus its maximum (units e^(n/2))
+  n = 10  true vertex p = 24137  predicted x* = 24131   (p - x*)/e^n = +2.70e-04   g(p) = 0.676  g(x*) = 0.682  deficit 0.006
+  n = 11  true vertex p = 59753  predicted x* = 59766   (p - x*)/e^n = -2.25e-04   g(p) = 0.713  g(x*) = 0.714  deficit 0.002
+  n = 12  true vertex p = 155893  predicted x* = 155855   (p - x*)/e^n = +2.31e-04   g(p) = 0.514  g(x*) = 0.523  deficit 0.009
+  n = 13  true vertex p = 445033  predicted x* = 444900   (p - x*)/e^n = +3.01e-04   g(p) = 0.476  g(x*) = 0.483  deficit 0.007
+  n = 14  true vertex p = 1195247  predicted x* = 1194643   (p - x*)/e^n = +5.02e-04   g(p) = 0.557  g(x*) = 0.569  deficit 0.012
+  n = 15  true vertex p = 3278837  predicted x* = 3239129   (p - x*)/e^n = +1.21e-02   g(p) = 0.531  g(x*) = 0.551  deficit 0.020
+  n = 16  true vertex p = 8787901  predicted x* = 8789328   (p - x*)/e^n = -1.61e-04   g(p) = 0.405  g(x*) = 0.406  deficit 0.001
+  n = 17  true vertex p = 24417233  predicted x* = 24419914   (p - x*)/e^n = -1.11e-04   g(p) = 0.167  g(x*) = 0.168  deficit 0.001
+  n = 18  true vertex p = 66692579  predicted x* = 66706602   (p - x*)/e^n = -2.14e-04   g(p) = 0.061  g(x*) = 0.063  deficit 0.002
+  n = 19  true vertex p = 179845447  predicted x* = 179931131   (p - x*)/e^n = -4.80e-04   g(p) = 0.638  g(x*) = 0.657  deficit 0.018

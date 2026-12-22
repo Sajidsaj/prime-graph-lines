@@ -13,11 +13,11 @@ A hit needs D(x) to cancel h(x). The size of D is about sqrt(x / ln x) (Cramer-t
   fluctuation: they are equal at j = M = e^(2n/3) steps from the peak index, which is a span of about n * e^(2n/3) in x. This is much smaller than the outer limit n^(3/4) e^(3n/4).
 * **Arithmetic.** All points of a line are primes in the residue class -c mod n (Proposition 1 of FINDINGS.md), which gives the factor 1/phi(n) in the numerical fit a(n) ~ K e^(n/3) / phi(n).
 
-Numerical check (data/results.csv, exact lines for n = 8..24, lower-bound lines for n = 25, 26; span = last prime - first prime of the best line):
+Numerical check (data/results.csv, exact lines for n = 8..27; span = last prime - first prime of the best line):
 
-* span / (n * e^(2n/3)) lies between 0.73 and 3.36 for n = 8..26 (mean 1.71), with no trend (least-squares slope of the logarithm: +0.015 per unit n).
+* span / (n * e^(2n/3)) lies between 0.73 and 3.36 for n = 8..27 (mean 1.69), with no trend (least-squares slope of the logarithm: +0.012 per unit n).
   So the best line has span about 1.7 * n * e^(2n/3).
-* span / (n^(3/4) * e^(3n/4)) lies between 0.34 and 1.95 but **decreases** with n (slope of the logarithm: -0.053 per unit n). The outer limit above is real but is not the scale of the best lines.
-* The search bound 4*e^n is larger than the span of the best line by a factor of 5 to 14 for n <= 14 and 41 to 540 for n >= 15
+* span / (n^(3/4) * e^(3n/4)) lies between 0.34 and 1.95 but **decreases** with n (slope of the logarithm: -0.056 per unit n). The outer limit above is real but is not the scale of the best lines.
+* The search bound 4*e^n is larger than the span of the best line by a factor of 5 to 14 for n <= 14 and 41 to 823 for n >= 15
   (on average about 2.3 * e^(n/3) / n). This makes a better line beyond the bound unlikely, but it does not prove that none exists
   (for n >= 5 the bound is part of the definition; see PROOFS.md T5 and FAQ.md).
