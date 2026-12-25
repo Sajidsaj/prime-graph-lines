@@ -144,7 +144,7 @@ ratio  0.061  0.064  0.089  0.110  0.100  0.130  0.122
 * The same model **without** the arithmetic factor (plain independent "primes" with probability 1/log m, mode 0) fails for every n with small phi(n)/n: for n = 12, 14, 15, 16, 18, 20, 21, 22 the true a(n) is above all 30 simulated values, whereas for n = 13, 17, 19 (n prime, phi(n)/n close to 1) it agrees. So the strong dependence of a(n) on the factorisation of n is a genuine arithmetic effect, and it is exactly the effect of Proposition 1.
 This is evidence for the heuristic, not a proof.
 
-**Not tested (only the model).** The formula would predict a(27), ..., a(30) of about 2.8e3, 5.8e3, 3.5e3 and 1.7e4 (K = 6.19 fitted on n = 8..20; a factor of about 1.25 either way, which is the scatter seen in the hold-out test). These values were not computed; `src/structure/structure_checks.py` prints them.
+**Not tested (only the model).** The formula would predict a(28), a(29) and a(30) of about 5.8e3, 3.5e3 and 1.7e4 (K = 6.19 fitted on n = 8..20; a factor of about 1.25 either way, which is the scatter seen in the hold-out test). These values were not computed; `src/structure/structure_checks.py` prints them. (a(27) was predicted as about 2.8e3 in the same way and is 2739.)
 
 ## 6. Comparison with what is proved   [Proved in the cited papers; my reading]
 
