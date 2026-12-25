@@ -22,7 +22,7 @@ Consequently every line with at least two points has gcd(c, n) = 1, and its poin
 
 *Proof.* (a) is p_k = n*k - c. (b) d divides n and c, so d divides n*k - c = p_k; a prime divisible by d > 1 equals d; so p_k = d, and k is determined. QED
 
-[Computed] All 24 optimal lines of the sequence have gcd(c(n), n) = 1 (see `data/results.csv`; `src/structure/structure_checks.py` prints the column).
+[Computed] All 27 optimal lines of the sequence (n = 1..27) have gcd(c(n), n) = 1 (see `data/results.csv` and `tests/run_tests.py`; `src/structure/structure_checks.py` prints the column for n <= 24).
 Why it matters: the walk of Section 2 can only sit on a fraction phi(n)/n of the integer levels. This is the origin of the factor 1/phi(n) in Section 5.
 
 ## 2. Reformulation as a local time   [Proved, elementary]
@@ -94,7 +94,7 @@ The hull value c_hull(n) is about 0.5*e^(n/2) above the same prediction ((c_hull
 Use: to look for the best line for larger n one only needs intercepts c with |c - (n*R(e^n) - e^n)| <= 2*e^(n/2) (a search heuristic, not a proof).
 
 **Depth below the support line.** [Computed] delta(n) = c_hull(n) - c(n) = 0, 0, 1, 2, 9, 12, 15, 40, 50, 140, 201, 412, 718, 2352, 479, 1892, 1593, 1242, 11823, 2418, 12366, 24004, 18791, 34572, 188028, 66514, 65390 (n = 1..27).
-[Numerical] delta(n)/e^(n/2) lies between 0.11 and 0.89 for n >= 15 (mean 0.35) and delta(n)/(n*e^(n/3)) between 0.15 and 1.11 (mean 0.46, no visible trend); the walk heuristic of Section 5 predicts a size of order n*e^(n/3). Twenty-four data points cannot separate the two scalings.
+[Numerical] delta(n)/e^(n/2) lies between 0.09 and 0.89 for 15 <= n <= 27 (mean 0.34) and delta(n)/(n*e^(n/3)) between 0.15 and 1.81 (mean 0.55, largest at n = 25, no visible trend); the walk heuristic of Section 5 predicts a size of order n*e^(n/3). Twenty-seven data points cannot separate the two scalings.
 
 ## 5. The size of a(n): a(n) ~ K * e^(n/3) / phi(n), K about 6   [Numerical + Heuristic]
 
@@ -133,7 +133,7 @@ n    z=1: mean  true/mean     z=13: mean  true/mean     z=23: mean  true/mean   
 22      718.8     1.49          791.1      1.35           772.7      1.38           +7.5%
 24     1687.8     1.52         1927.9      1.33          1826.3      1.41           +8.2%
 ```
-  **Result: the pair-correlation factor raises the model by only 4-12% and explains only a small part of the 10-50% gap.** (Primes q > 23 are not included; each contributes a factor below 1.05 and the factors average to 1 over d, so I do not expect them to change this, but I did not test it.) At z = 23 the computed values are above the simulated mean by 0.5 to 2.1 standard deviations of a single sample (n = 18, 20: 0.5; n = 21: 1.0; n = 22: 1.7; n = 24: 2.1), so no single n is strong evidence; what is notable is that all of n = 18..24 (and the lower bounds for n = 25, 26) lie on the same side.
+  **Result: the pair-correlation factor raises the model by only 4-12% and explains only a small part of the 10-50% gap.** (Primes q > 23 are not included; each contributes a factor below 1.05 and the factors average to 1 over d, so I do not expect them to change this, but I did not test it.) At z = 23 the computed values are above the simulated mean by 0.5 to 2.1 standard deviations of a single sample (n = 18, 20: 0.5; n = 21: 1.0; n = 22: 1.7; n = 24: 2.1), so no single n is strong evidence; what is notable is that all of n = 18..24 (and n = 25, 26, whose values are now exact) lie on the same side.
 * **[Computed] Test 2 of the missing ingredient: long-range rigidity of the primes** (`src/structure/short_interval_variance.c`, output `data/random_model/short_interval_variance.txt`, all primes <= 5.0e9 sieved, about 25 s). An independent model has Var(pi(x+h) - pi(x)) = h/log x for every h. For the real primes near x = e^n, with h = n*e^(2n/3) (the span scale of the best lines, see HEURISTIC.md) and residual r = pi(x+h) - pi(x) - (li(x+h) - li(x)), the measured ratio Var(r)/(h/log x) is
 ```
 n      16     17     18     19     20     21     22

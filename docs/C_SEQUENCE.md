@@ -9,7 +9,7 @@ Version 5 (21 December 2026): a(n) and c(n) are now exhaustive over ALL integer 
 ## 0. Definition and values
 a(n) is the maximum number of points (k, prime(k)), prime(k) <= 4*exp(n), on one line of slope n. A line of slope n through such points has the form
 prime(k) = n*k - c with an integer c. **c(n)** is the smallest c for which the line attains a(n) points. Equivalently: the smallest most frequent value of
-the numbers n*k - prime(k) over the primes prime(k) <= 4*exp(n) (a "mode"; a(n) is its multiplicity). Two ties occur for n <= 24: n = 6 (c = 71, 73) and
+the numbers n*k - prime(k) over the primes prime(k) <= 4*exp(n) (a "mode"; a(n) is its multiplicity). Two ties occur for n <= 27 (none for n = 25, 26, 27): n = 6 (c = 71, 73) and
 n = 16 (c = 638591, 638623, 638629); the smallest c is taken. c_hull(n) = max_k (n*k - prime(k)) is the intercept of the support line of the prime graph
 (= -A232879(n)); delta(n) = c_hull(n) - c(n) is the vertical distance of the best line above the support line.
 
@@ -46,12 +46,12 @@ n = 16 (c = 638591, 638623, 638629); the smallest c is taken. c_hull(n) = max_k 
 (c(n), a(n): exhaustive search, data/results.csv; c_hull(n): hull of all primes <= 1.3e11, FINDINGS.md Section 3. *Rows 25, 26, 27 [Computed]: c_hull(n) from a sieve of the primes (n = 25: all primes <= 4.58 e^25; n = 26: all primes <= 4.58 e^26, n = 27: all primes <= 4.5 e^27 (both beyond e^(n+3/2), identical to the shorter runs to 1.1 e^n), so c_hull(26) and c_hull(27) are rigorous in the sense of FINDINGS.md Section 3 (PROFILE.md Sections 5, 6)), all checked independently with Lucy's algorithm (PROFILE.md Sections 4 - 6); a(n) and c(n) for n = 25, 26, 27 are the maximum and its smallest position over ALL integer c (docs/EXHAUSTIVE_LEVELS.md, version 5; the earlier counts over the ranges c >= 3142000001, 8185000001, 21354000001, i.e. lines within 6.1, 3.1, 3.5 e^(n/2) of the support line, gave the same values). delta(n)/(n e^(n/3)) = 1.81 (n = 25, the largest so far), 0.44 (n = 26) and 0.30 (n = 27), typical (Section 3.2).)
 
 ## 1. Proved
-**Theorem 1 [Proved].** c(n) <= c_hull(n). Equality holds iff the support line carries a(n) points; for n = 1, 2 this is the case, and delta(n) > 0 for 3 <= n <= 24 [Computed].
+**Theorem 1 [Proved].** c(n) <= c_hull(n). Equality holds iff the support line carries a(n) points; for n = 1, 2 this is the case, and delta(n) > 0 for 3 <= n <= 27 [Computed].
 *Proof.* Every point of the line satisfies n*k - prime(k) = c(n), so c(n) <= max_k (n*k - prime(k)). QED
 
 **Theorem 2 [Proved].** If the best line has at least two points, then gcd(c(n), n) = 1; in particular c(n) is odd for even n, and every prime on the line is congruent to -c(n) mod n.
 *Proof.* Let d = gcd(c, n). Then n*k - c is divisible by d for every k. If d > 1, every prime on the line equals d, so there is at most one point. QED
-(a(n) >= 2 holds for all n <= 24; the statement is checked on the table by c_sequence_checks.py. This is Proposition 1 of FINDINGS.md.)
+(a(n) >= 2 holds for all n <= 27; the statement is checked on the table by c_sequence_checks.py. This is Proposition 1 of FINDINGS.md.)
 
 **Theorem 3 (the whole prime graph, no search bound) [Proved, computer-assisted; rests on T1, T3, T4 of PROOFS.md].**
 (a) n = 1: the unique line with a_inf(1) = 2 points is {2, 3}, c = -1.   (b) n = 2: the unique line with 3 points is {3, 5, 7}, c = 1 (PROOFS.md T2).
@@ -69,15 +69,15 @@ is the same as for the bound 4*exp(n) (src/structure/c_sequence_checks.py, Secti
 value 4 in the bound, at least for 3/2 <= B <= 12 and n <= 18. (For n >= 5 this does not decide the unbounded problem: Section 6.)
 
 ## 3. Numerical observations (not proved)
-**3.1 Window [Numerical].** For n >= 12 the midpoint of the first and last point of the best line is 0.993 .. 1.019 times e^n, i.e. the line is centred where the local slope of the
-prime graph (ln p) equals n. The half-width (last - first)/2 is 0.80 times (median; range 0.53 .. 1.16 for 8 <= n <= 24) the value sqrt(2*n*delta(n)*e^n) that a smooth parabola
+**3.1 Window [Numerical].** For 12 <= n <= 27 the midpoint of the first and last point of the best line is 0.993 .. 1.019 times e^n, i.e. the line is centred where the local slope of the
+prime graph (ln p) equals n. The half-width (last - first)/2 is 0.87 times (median; range 0.53 .. 1.16 for 8 <= n <= 27) the value sqrt(2*n*delta(n)*e^n) that a smooth parabola
 h(p) = n*li(p) - p with the same depth delta would give. In words: c(n) fixes where the best line sits and how long it is.
 
 **3.2 Scale of delta(n) [Numerical].** delta(n) is irregular (2352 at n = 14, 479 at n = 15); there is no formula (Section 3.8 explains the irregularity and predicts where the best line lies, but not its exact depth). Its *size*, however, follows a law. A least-squares fit of ln delta(n) against n
 gives the slope alpha = 0.398 +- 0.032 (n = 8..24; 0.370 +- 0.039 for n = 10..24). The independent random model of the repository (medians of its depth, n = 10..22) gives 0.413 +- 0.010.
 The two natural candidate laws predict different slopes: delta ~ K*n*e^(n/3) gives alpha = 1/3 + 1/n_mean, about 0.39; delta ~ K*e^(n/2) gives alpha = 0.5 (the measured 0.398 is about three standard errors below it).
-The data prefer the first: delta/(n*e^(n/3)) has geometric mean 0.45 (range 0.15 .. 1.58), the model median is about 1.2. The earlier remark "delta/e^(n/2) lies between 0.11 and 2.15"
-is still true, but this ratio drifts downward (mean 1.04 for n = 8..14, 0.35 for n = 15..24), which is what an exponent smaller than 1/2 produces. The exponent 1/3 is the one of a(n) ~ K*e^(n/3)/phi(n)
+The data prefer the first: delta/(n*e^(n/3)) has geometric mean 0.47 (range 0.15 .. 1.81) for n = 8..27 (0.45 and 0.15 .. 1.58 for n = 8..24), the model median is about 1.2. The earlier remark "delta/e^(n/2) lies between 0.11 and 2.15"
+holds for n <= 24 (the lower end is 0.09 when n = 25..27 are included), but this ratio drifts downward (mean 1.04 for n = 8..14, 0.34 for n = 15..27), which is what an exponent smaller than 1/2 produces. The exponent 1/3 is the one of a(n) ~ K*e^(n/3)/phi(n)
 [Numerical, HEURISTIC.md]; no derivation of delta ~ n*e^(n/3) is claimed here.
 
 **3.3 The hull offset is predicted by the zeros of zeta [Numerical; theorem-based formula, numerical test].**
