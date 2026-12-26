@@ -6,6 +6,8 @@ authors:
   - family-names: Hussain
     given-names: Sajid Khan
 license: MIT
+repository-code: "https://github.com/Sajidsaj/prime-graph-lines"
+url: "https://github.com/Sajidsaj/prime-graph-lines"
 date-released: "2026-12-21"
 abstract: >-
   Exact values a(1..27) (exhaustive over all intercepts), the intercepts c(n), A232879(22..27) with a computer-assisted proof, the search/proof/cross-check code and the evidence behind them.

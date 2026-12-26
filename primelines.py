@@ -11,7 +11,7 @@ equivalently the maximum over integers c of #{k : prime(k) = n*k - c, prime(k) <
 Commands (every result with a reference value is printed with OK / MISMATCH):
 
   compute N          exhaustive search for slope N: a(N) and all intercepts c attaining it
-                     (numpy; practical for N <= 19, about 1 minute; for 17 <= N <= 24 use src/search/exhaustive.c)
+                     (numpy; practical for N <= 19, about 1 minute; for 17 <= N <= 24 use src/search/exhaustive.c, for 25 <= N <= 27 src/search/exh_levels.cpp)
   table A B          a(n) and the intercepts attaining it, n = A..B
   verify N C         recount the points of the line prime(k) = N*k - C (bound 4*exp(N)) and print the first and last point
   minprime N M       smallest largest-prime over slope-N lines with exactly M prime points (cf. OEIS A376187)

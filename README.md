@@ -99,7 +99,7 @@ docs/EXHAUSTIVE_LEVELS.md a(n), c(n) over ALL intercepts for n <= 27 (coarse-to-
 docs/PROOF_A232879.md    computer-assisted proof of A232879(n), n <= 27 (published tail bound + exhaustive sieve)
 docs/INDEPENDENT_CHECK.md second and third independent recomputations of c_hull (own sieve, primesieve) with Lucy pi anchors
 docs/C_SEQUENCE.md, PROFILE.md, ZEROS.md   the companion sequence c(n), delta(n), the zeta-zero model of the count profile (values, tests, literature)
-src/search/              exhaustive.c, wide_scan.c, small_n.py (n <= 24, 26); exh_levels.cpp, best_line.cpp (n = 25..27, over all c; need primesieve); profile_dump.c, window_dump.c (count profiles)
+src/search/              exhaustive.c (n <= 24), small_n.py (numpy, n <= 19), wide_scan.c (windowed scan, the earlier lower bounds for n = 25, 26); exh_levels.cpp, best_line.cpp (n = 25..27, over all c; need primesieve); profile_dump.c, window_dump.c (count profiles)
 src/proofs/              span bound, far/near sieve bound, independent re-implementations, tests of the DP
 src/crosschecks/         A376187 cross-check, intercept formula, convex hull program
 src/structure/           numerical-law checks and random-model simulations
