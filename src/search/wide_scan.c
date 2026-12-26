@@ -1,4 +1,4 @@
-// Wide-window ALL-c scan: counts every intercept c (uint8 counters + hash overflow) for primes in [flo*e^n, fhi*e^n]; used for the lower bounds a(25), a(26).
+// Wide-window ALL-c scan: counts every intercept c (uint8 counters + hash overflow) for primes in [flo*e^n, fhi*e^n]; used earlier for the lower bounds a(25), a(26) (now exact, see exh_levels.cpp).
 //   usage: ./wide_scan n flo fhi      e.g. ./wide_scan 25 0.4 2.5   (maximum 1010 at c = 3143446011)   ./wide_scan 26 0.5 2.0 (maximum 3368 at c = 8186308831)
 // The counters cover a range of c that is computed from the prime number theorem plus the claimed intercept (table C0), so this is a scan of the primes in the window, not a proof of absence outside it.
 #include <stdio.h>
